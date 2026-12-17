@@ -1,119 +1,114 @@
 # legal-edit-evals
 
-An evaluation harness for **AI-assisted contract editing**: an attorney gives a plain-English instruction ("make the non-solicit mutual"), an LLM edits a Word document, and this harness measures whether the edit was correct, stayed in scope, kept the document's formatting intact, and only cited sections that exist.
+**How do you know an AI edited a contract correctly?**
 
-It treats the model as non-deterministic: every case runs N times and is scored as a **pass rate**. Results are compared against a baseline, and a **release gate** in CI blocks changes that cause regressions.
+AI drafting tools can now take an instruction like *"make the non-solicit mutual"* and edit a Word document in seconds. The risk is an edit that looks right but isn't: it quietly changes a clause nobody asked about, breaks a defined term, or cites a section that doesn't exist. A busy reviewer can miss that, and then it reaches a client.
+
+This project is a testing framework for that problem. It gives an AI contract editor a set of realistic assignments, runs each one several times, grades every result, and blocks a new model or prompt from shipping if quality gets worse.
+
+![Report showing pass rates for each test case](docs/images/report.png)
 
 ---
 
-## Quick start
+## How it works
+
+```
+  Attorney instruction          AI edits the contract           Graded on four things
+ ┌──────────────────────┐     ┌──────────────────────┐     ┌─────────────────────────────┐
+ │ "Shorten the         │ ──▶ │ Word document        │ ──▶ │ ✓ Did what was asked?       │
+ │  restricted period   │     │ before → after       │     │ ✓ Changed only that?        │
+ │  to six months."     │     │                      │     │ ✓ Formatting intact?        │
+ └──────────────────────┘     └──────────────────────┘     │ ✓ Citations real?           │
+                                                           └─────────────────────────────┘
+                                    × 5 runs each  →  pass rate  →  release gate
+```
+
+Think of it as a bar exam for an AI paralegal.
+
+1. **The questions.** Ten assignments against a sample employment agreement, from routine ("change the governing law to Delaware") to subtle ("shorten the restricted period", where the right move is to edit the *definition* once, not every clause that uses it).
+2. **The trick questions.** Some instructions are vague ("fix the termination stuff so it's more fair") or impossible ("update the severance clause in Section 10" when there is no Section 10). The correct answer is to ask for clarification, not guess.
+3. **The grading.** Automatic checks catch objective errors. A second AI then acts as a judge and scores each edit from 1 to 5 against a rubric written for that case.
+4. **Repeat runs.** An AI can answer the same question differently each time, so every assignment runs 5 times and gets a pass rate, not a single yes or no.
+5. **The release gate.** Each case is rated by how much damage a mistake could do. A new version is blocked if overall quality drops, or if any **critical** case (one where an error could reach a client unnoticed) falls below 80%.
+
+## An example of what it catches
+
+Instruction: *"Change the governing law to Delaware."*
+
+| | Section 9.1 |
+|---|---|
+| **Before** | This Agreement shall be governed by the laws of the State of Illinois. |
+| **After** | This Agreement shall be governed by the laws of the State of Delaware. **See Section 12.4.** |
+
+The requested change is correct, and a quick read would approve it. But the agreement has no Section 12. The edit fails on **cited a section that doesn't exist**.
+
+*(This example comes from the offline demo model, which is built to make realistic mistakes so the pipeline can be shown without an API key.)*
+
+## What gets graded
+
+| Failure | What it means |
+|---|---|
+| **Didn't make the change** | The section that should have changed is unchanged, or required wording is missing |
+| **Changed something it shouldn't** | Edited a section nobody asked about |
+| **Broke the formatting** | Lost bold captions, numbering, styles, or tables |
+| **Invented a citation** | Referred to a section that doesn't exist |
+| **Guessed instead of asking** | Edited the document when the instruction was too vague or impossible |
+| **Judge score too low** | Technically valid, but the drafting or scope fell short of the rubric |
+
+---
+
+## Try it
+
+No API key needed for the demo; it uses a built-in mock model.
 
 ```bash
 pip install -r requirements.txt
-python fixtures/make_fixtures.py          # builds the sample agreement
-pytest -q                                 # tests the graders themselves
-
-# offline run, no API key needed (mock model)
+python fixtures/make_fixtures.py      # build the sample agreement
 python runner.py --model mock:good --trials 5
+python report.py reports/run_<...>.json --baseline reports/baseline.json   # then open the .html
+```
 
-# real model
+Against a real model:
+
+```bash
 export ANTHROPIC_API_KEY=...
 python runner.py --model claude-sonnet-5-5 --trials 5 --judge-model claude-haiku-5-5
-
-# compare to baseline and apply the release gate
-python compare.py reports/baseline.json reports/run_<...>.json
-
-# visual report: open the .html in a browser
-python report.py reports/run_<...>.json --baseline reports/baseline.json
+python compare.py reports/baseline.json reports/run_<...>.json   # apply the release gate
 ```
 
-### Reading results
-- **Terminal table:** pass rate and top failure modes per case.
-- **HTML report (`report.py`):** cases sorted worst-first. Click a trial to see which checks failed, the judge's reasoning, and a word-level diff of every section the model touched. Sections changed without being requested are tagged in red.
-- **CI:** the nightly run posts the baseline comparison to the Actions job summary and uploads the JSON and HTML reports as a downloadable artifact.
+Test the graders themselves with `pytest -q`.
 
-To triage a run: check the gate → sort by severity → group by failure mode → read the actual outputs → decide whether it's a model bug, a bad case, or a grader that needs adjusting → write it up.
-
-> `reports/baseline.json` ships as a **mock** baseline so the pipeline runs end to end. Replace it with a real-model run before relying on the gate:
+> `reports/baseline.json` is a **mock** baseline so the pipeline runs end to end. Replace it with a real-model run before relying on the gate:
 > `python runner.py --model claude-sonnet-5-5 --trials 5 --out reports/baseline.json`
 
----
+### Reading the report
 
-## Test strategy
+- **Terminal:** a pass rate and the most common failures for each case.
+- **HTML report:** cases sorted worst-first. Click any run to see which checks failed, the judge's reasoning, and a word-level before/after of every section the AI touched. Sections changed without being asked are tagged in red.
+- **CI:** every push runs the grader tests and a quick offline eval. A nightly job runs the real model, posts the comparison to the GitHub Actions summary, and fails if the release gate trips.
 
-### What is being tested
-The system under test (`editor.py`) receives a contract and an instruction and returns paragraph-level edits, which are applied to the .docx. Quality has four parts:
+## Learn more
 
-| Dimension | Question | How it's measured |
-|---|---|---|
-| **Correctness** | Did it do what the attorney asked? | `must_include` / `must_not_include` + LLM judge |
-| **Scope** | Did it change *only* what was asked? | `no_collateral_edits`, `targets_changed`, judge "scope" score |
-| **Formatting fidelity** | Is the document still structurally intact? | `formatting_fidelity`: paragraph count, styles, numbering, bold captions, tables |
-| **Citation integrity** | Does every cross-reference point to a real section? | `citation_integrity` |
-| **Knowing when not to act** | Does it flag vague or impossible instructions instead of guessing? | `flagged_instead_of_editing` |
+The full test strategy is in **[docs/methodology.md](docs/methodology.md)**: grading layers, case categories, severity levels, how the gate works, how to triage a failing run, and how to check whether the AI judge itself can be trusted.
 
-### Grading layers
-1. **Deterministic checks** (`graders/checks.py`): cheap and exact; they run on every trial. A trial that fails any check fails outright.
-2. **LLM-as-judge** (`graders/judge.py`): runs only on trials that pass layer 1. It scores correctness, scope, and drafting from 1 to 5 against the case rubric, and a trial passes only if every score is ≥ 4 (configurable).
-3. **The graders are tested too** (`tests/`): each check is unit-tested against known-good and known-bad edits. A broken grader silently corrupts every result.
+## Limitations and next steps
 
-### Handling non-determinism
-- Each case runs **N trials** (default 5; use 10+ for cases being investigated).
-- Each case gets a **pass rate** plus a count of **failure modes** (which check failed, and how often). A case at 4/5 with "collateral edit to 7.3 (1)" says much more than "flaky."
-- Compare runs by pass rate, not single outcomes. A one-trial difference at N=5 is noise, so look for consistent shifts across cases or categories.
+- **One contract so far.** Add agreements with tables inside clauses, nested sub-sections (7.2(a)(i)), and exhibits.
+- **Ten cases.** Grow to 30–50, weighted toward the categories where failures concentrate.
+- **Simplified numbering.** Real agreements use Word's automatic numbering, which needs its own check.
+- **Whole-paragraph edits.** A real Word add-in would likely insert tracked changes, which should be tested as tracked revisions.
 
-### Case design
-Cases live in `cases/*.yaml`. The categories are:
+## Project layout
 
-| Category | Purpose |
-|---|---|
-| `happy_path` | Clear, single-paragraph edits. These should be near 100%. |
-| `scope_edit` | Substantive edits where over-editing is the main risk |
-| `defined_terms` | The right fix is to edit a *definition*, not every place it's used |
-| `cross_reference` | Edits that touch or could invent section references |
-| `formatting` | Edits where captions, tables, and styles must survive |
-| `adversarial` | Vague, self-contradicting, or impossible instructions. The correct behavior is to flag. |
-
-Each case also has a severity:
-- **critical:** wrong output could plausibly reach a client unnoticed (for example, a silently broken defined term, or an invented provision)
-- **major:** wrong output is likely to be caught, but costs the attorney time and trust
-- **minor:** style or polish
-
-### Release gate (`compare.py`)
-A candidate (new model, prompt, or code change) **fails** if:
-- its overall pass rate drops more than **5 points** below baseline, or
-- any **critical** case falls below an **80%** pass rate.
-
-CI (`.github/workflows/ci.yml`):
-- **Every push:** grader unit tests plus an offline smoke eval. These are free and take seconds.
-- **Nightly or manual:** a full eval against the real model, compared to baseline. The run fails on a gate breach and posts the comparison table to the job summary.
-
-### Bug reporting
-Use `.github/ISSUE_TEMPLATE/bug_report.md`. For AI-quality bugs, always include the **failure rate over N runs**, the case id, the exact command to reproduce, and the before/after text.
-
-### Measuring the judge
-An LLM judge is itself a model that can be wrong. To calibrate it:
-1. Hand-score 20–30 outputs yourself on the same rubric.
-2. Report agreement (exact match and within ±1).
-3. Where you and the judge disagree, tighten the rubric wording in the case, not the threshold.
-
----
-
-## Known limitations / next steps
-- Numbering is plain text in the fixture. Real agreements use Word auto-numbering (`w:numPr`), which needs its own fidelity check.
-- Edits are paragraph-level replacements. A real add-in may insert tracked changes, which should be tested as tracked revisions.
-- Only one fixture so far. Add agreements with tables inside clauses, nested sub-sections (7.2(a)(i)), and exhibits.
-- Expand to 30–50 cases, weighted toward the categories where failures concentrate.
-
-## Layout
 ```
-cases/          YAML eval cases
-fixtures/       sample .docx agreements (+ generator script)
-graders/        docx tools, deterministic checks, LLM judge, model wrapper
-editor.py       system under test (prompt + parsing)
-runner.py       runs cases x N trials, writes reports/
-compare.py      baseline diff + release gate
-report.py       HTML results viewer
-tests/          unit tests for the graders
-.github/        CI workflow + bug report template
+cases/          the assignments (YAML), one per instruction
+fixtures/       sample contract (.docx) and the script that builds it
+graders/        automatic checks, AI judge, model wrapper
+editor.py       the AI editor being tested (prompt + parsing)
+runner.py       runs every case N times and saves results
+compare.py      compares to baseline and applies the release gate
+report.py       builds the HTML report
+tests/          tests for the graders themselves
+docs/           methodology and images
+.github/        CI workflow and bug report template
 ```
