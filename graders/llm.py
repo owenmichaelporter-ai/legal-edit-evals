@@ -12,21 +12,24 @@ import random
 import re
 
 
-def complete(prompt: str, model: str, max_tokens: int = 1500, temperature: float = 1.0) -> str:
+def complete(prompt: str, model: str, max_tokens: int = 16000) -> str:
     if model.startswith("mock"):
         return _mock(prompt, model)
     if model.startswith("claude"):
         import anthropic
         client = anthropic.Anthropic()
+        # Current Claude models reject sampling parameters (temperature etc.)
+        # and think before answering. Thinking counts toward max_tokens, so
+        # leave plenty of room, and read only the text blocks of the reply.
         msg = client.messages.create(
-            model=model, max_tokens=max_tokens, temperature=temperature,
+            model=model, max_tokens=max_tokens,
             messages=[{"role": "user", "content": prompt}],
         )
-        return msg.content[0].text
+        return "".join(b.text for b in msg.content if b.type == "text")
     if model.startswith("gpt"):
         from openai import OpenAI
         resp = OpenAI().chat.completions.create(
-            model=model, temperature=temperature,
+            model=model,
             messages=[{"role": "user", "content": prompt}],
         )
         return resp.choices[0].message.content

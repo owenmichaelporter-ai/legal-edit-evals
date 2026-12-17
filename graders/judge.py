@@ -41,7 +41,7 @@ def judge(case: dict, before_sections: dict, after_sections: dict, model: str) -
         after="\n".join(after_sections.get(s, "") for s in targets),
         rubric=case.get("rubric", "Accomplish the instruction precisely."),
     )
-    raw = complete(prompt, model=model, max_tokens=300)
+    raw = complete(prompt, model=model)
     try:
         scores = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
     except ValueError:
