@@ -1,15 +1,13 @@
 # Two layers:
 #  1. grader-tests: every push/PR. Fast, free, no API key. Tests the graders
 #     and runs a smoke eval against the offline mock model.
-#  2. model-eval: nightly + manual. Calls the real model, compares against the
+#  2. model-eval: manual only (Actions tab -> QA -> Run workflow). Calls the real model, compares against the
 #     committed baseline, and FAILS (blocks release) if the gate trips.
 name: QA
 
 on:
   push:
   pull_request:
-  schedule:
-    - cron: "17 8 * * *"        # nightly, 08:17 UTC
   workflow_dispatch:
     inputs:
       model:
@@ -33,7 +31,7 @@ jobs:
         run: python runner.py --model mock:good --trials 3 --out reports/smoke.json
 
   model-eval:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     needs: grader-tests
     runs-on: ubuntu-latest
     env:
