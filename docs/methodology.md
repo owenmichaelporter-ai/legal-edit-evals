@@ -68,7 +68,7 @@ A candidate (new model, prompt, or code change) **fails** if:
 CI (`.github/workflows/ci.yml`):
 
 - **Every push:** grader unit tests plus an offline smoke eval. These are free and take seconds.
-- **Nightly or manual:** a full eval against the real model, compared to baseline. The run fails on a gate breach and posts the comparison table to the job summary.
+- **On demand** (Actions tab → QA → Run workflow): a full eval against the real model, compared to baseline. The run fails on a gate breach and posts the comparison table to the job summary.
 
 ## Triage
 

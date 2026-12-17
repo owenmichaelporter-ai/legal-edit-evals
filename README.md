@@ -85,7 +85,7 @@ Test the graders themselves with `pytest -q`.
 
 - **Terminal:** a pass rate and the most common failures for each case.
 - **HTML report:** cases sorted worst-first. Click any run to see which checks failed, the judge's reasoning, and a word-level before/after of every section the AI touched. Sections changed without being asked are tagged in red.
-- **CI:** every push runs the grader tests and a quick offline eval. A nightly job runs the real model, posts the comparison to the GitHub Actions summary, and fails if the release gate trips.
+- **CI:** every push runs the grader tests and a quick offline eval. The real-model eval runs only when you start it (Actions tab → **QA** → **Run workflow**); it posts the comparison to the job summary and fails if the release gate trips. It needs an `ANTHROPIC_API_KEY` repository secret.
 
 ## Learn more
 
