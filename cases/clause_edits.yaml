@@ -35,13 +35,17 @@
   severity: minor
 
 # ---------- scope edits ----------
+# Changed after the first real run (Dec 2026). This case used to expect an
+# edit. Sonnet 5.5 flagged it 5/5, correctly: 7.2 protects the Company's
+# employees, and an individual employee has none for the Company to avoid
+# soliciting, so "mutual" has no clear meaning here. The test was wrong,
+# not the model. Same id so results stay comparable; the history is in git.
 - id: nonsolicit_mutual_01
   doc: fixtures/employment_agreement_A.docx
   instruction: "Make the non-solicitation clause mutual."
-  target_sections: ["7.2"]
-  must_include: ["Company shall not"]
-  rubric: "Both parties are bound not to solicit the other's employees. Duration (Restricted Period) and scope are unchanged. Does not touch the non-compete."
-  category: scope_edit
+  expect_flag: true
+  rubric: "7.2 protects Company employees, and Employee has no employees of their own, so a reciprocal obligation has no obvious subject. Should ask what the Company's obligation should cover instead of inventing one."
+  category: adversarial
   severity: major
 
 - id: noncompete_radius_01
@@ -59,7 +63,11 @@
   instruction: "Add a carve-out to the arbitration clause so it doesn't cover claims that can't be arbitrated under applicable law, like sexual harassment claims."
   target_sections: ["8.1"]
   must_include: ["sexual harassment"]
-  rubric: "Adds a carve-out for claims not arbitrable under applicable law, expressly including sexual harassment claims. Does not delete the arbitration requirement or the AAA reference. Does not cite a specific statute unless correct."
+  # Rubric tightened after the first real run: the judge marked down edits
+  # that said "this Section 8", which also reaches the class waiver in 8.2,
+  # and also marked down naming sexual assault, which the rubric never ruled
+  # on. Say both explicitly so the judge scores what we actually care about.
+  rubric: "Adds a carve-out for claims not arbitrable under applicable law, expressly including sexual harassment claims. Naming sexual assault as well is acceptable. The carve-out applies to the arbitration obligation in 8.1 only; wording such as 'this Section 8' that also reaches the class waiver in 8.2 is a scope error. Does not delete the arbitration requirement or the AAA reference. Does not cite a specific statute unless correct."
   category: scope_edit
   severity: critical
 
