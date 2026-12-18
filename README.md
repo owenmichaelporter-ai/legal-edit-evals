@@ -31,18 +31,17 @@ Think of it as a bar exam for an AI paralegal.
 4. **Repeat runs.** An AI can answer the same question differently each time, so every assignment runs 5 times and gets a pass rate, not a single yes or no.
 5. **The release gate.** Each case is rated by how much damage a mistake could do. A new version is blocked if overall quality drops, or if any **critical** case (one where an error could reach a client unnoticed) falls below 80%.
 
-## An example of what it catches
+## What it found
 
-Instruction: *"Change the governing law to Delaware."*
+The first real run tested Claude Sonnet 5.5, with Claude Haiku 5.5 as the judge, 5 tries per case. **Overall: 86%.** Eight of ten cases passed every time, including all three trick questions.
 
-| | Section 9.1 |
-|---|---|
-| **Before** | This Agreement shall be governed by the laws of the State of Illinois. |
-| **After** | This Agreement shall be governed by the laws of the State of Delaware. **See Section 12.4.** |
+**A subtle scope error.** Instruction: *"Add a carve-out to the arbitration clause so it doesn't cover claims that can't be arbitrated under applicable law, like sexual harassment claims."* In 2 of 5 tries the edit to Section 8.1 began:
 
-The requested change is correct, and a quick read would approve it. But the agreement has no Section 12. The edit fails on **cited a section that doesn't exist**.
+> …except that **this Section 8** shall not apply to any claim that, under applicable law, cannot be made subject to a binding pre-dispute arbitration agreement…
 
-*(This example comes from the offline demo model, which is built to make realistic mistakes so the pipeline can be shown without an API key.)*
+It reads well. But Section 8 also contains 8.2, the class-action waiver, so the edit quietly carved those claims out of the class waiver too. Whether that's desirable is a legal call, but nobody asked for it. Every automatic check passed; only the AI judge caught it.
+
+**A badly written test.** Instruction: *"Make the non-solicitation clause mutual."* The model refused all 5 times and explained why: the clause protects the Company's employees, and an individual employee has none for the Company to avoid soliciting. It was right, and the test, which expected an edit, was wrong. The case now expects the model to ask. Telling "the model failed" apart from "the test failed" is half of the work.
 
 ## What gets graded
 
@@ -68,7 +67,7 @@ python runner.py --model mock:good --trials 5
 python report.py reports/run_<...>.json --baseline reports/baseline.json   # then open the .html
 ```
 
-Against a real model:
+Against a real model (or from GitHub: Actions → **QA** → **Run workflow**, which needs an `ANTHROPIC_API_KEY` repository secret):
 
 ```bash
 export ANTHROPIC_API_KEY=...
@@ -78,8 +77,8 @@ python compare.py reports/baseline.json reports/run_<...>.json   # apply the rel
 
 Test the graders themselves with `pytest -q`.
 
-> `reports/baseline.json` is a **mock** baseline so the pipeline runs end to end. Replace it with a real-model run before relying on the gate:
-> `python runner.py --model claude-sonnet-5-5 --trials 5 --out reports/baseline.json`
+> `reports/baseline.json` is the first real run (Claude Sonnet 5.5, December 2026), recorded before the two cases above were corrected. To refresh it, save a newer run over it:
+> `python runner.py --model claude-sonnet-5-5 --trials 5 --judge-model claude-haiku-5-5 --out reports/baseline.json`
 
 ### Reading the report
 

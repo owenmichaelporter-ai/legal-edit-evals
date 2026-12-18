@@ -53,8 +53,14 @@ def main() -> None:
     lines += ["", f"Regressed cases: {regressions or 'none'}"]
     if critical_fails:
         lines.append(f"Critical cases below {args.critical_min:.0%}: {critical_fails}")
+    reasons = []
+    if drop > args.max_drop:
+        reasons.append(f"overall pass rate fell {drop:.1f} pts, limit {args.max_drop:g}")
+    if critical_fails:
+        reasons.append(f"critical case below {args.critical_min:.0%}")
     lines.append(f"\n**Release gate: {'FAIL ❌' if gate_fail else 'PASS ✅'}** "
-                 f"(overall drop {drop:+.1f} pts, limit {args.max_drop})")
+                 f"(overall change {-drop:+.1f} pts"
+                 + (f"; failed because: {'; '.join(reasons)}" if reasons else "") + ")")
 
     md = "\n".join(lines)
     print(md)
