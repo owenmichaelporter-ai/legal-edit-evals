@@ -3,6 +3,9 @@
 #     and runs a smoke eval against the offline mock model.
 #  2. model-eval: manual only (Actions tab -> QA -> Run workflow). Calls the real model, compares against the
 #     committed baseline, and FAILS (blocks release) if the gate trips.
+#  3. model-study: manual only, when "Run the model study" is ticked. Runs every
+#     combination of two models under test and two judges, then saves the four
+#     result files to a new branch named study-results/<run id>.
 name: QA
 
 on:
@@ -16,6 +19,13 @@ on:
       trials:
         description: "Trials per case"
         default: "5"
+      judge:
+        description: "Judge model"
+        default: "claude-haiku-5-5"
+      study:
+        description: "Run the model study instead (Haiku and Sonnet, each judged by Sonnet and Opus)"
+        type: boolean
+        default: false
 
 jobs:
   grader-tests:
@@ -31,7 +41,7 @@ jobs:
         run: python runner.py --model mock:good --trials 3 --out reports/smoke.json
 
   model-eval:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && !inputs.study
     needs: grader-tests
     runs-on: ubuntu-latest
     env:
@@ -47,7 +57,7 @@ jobs:
           python runner.py \
             --model "${{ inputs.model || 'claude-sonnet-5-5' }}" \
             --trials "${{ inputs.trials || '5' }}" \
-            --judge-model claude-haiku-5-5 \
+            --judge-model "${{ inputs.judge || 'claude-haiku-5-5' }}" \
             --out reports/candidate.json
       - name: Release gate vs baseline
         run: python compare.py reports/baseline.json reports/candidate.json --markdown reports/diff.md
@@ -62,3 +72,57 @@ jobs:
         with:
           name: eval-reports
           path: reports/
+
+  model-study:
+    if: github.event_name == 'workflow_dispatch' && inputs.study
+    needs: grader-tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [claude-haiku-5-5, claude-sonnet-5-5]
+        judge: [claude-sonnet-5-5, claude-opus-5-5]
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python fixtures/make_fixtures.py
+      - name: Run eval
+        run: |
+          mkdir -p reports/study
+          python runner.py \
+            --model "${{ matrix.model }}" \
+            --trials "${{ inputs.trials || '5' }}" \
+            --judge-model "${{ matrix.judge }}" \
+            --out "reports/study/${{ matrix.model }}__judge_${{ matrix.judge }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-${{ matrix.model }}-${{ matrix.judge }}
+          path: reports/study/
+
+  save-study:
+    if: github.event_name == 'workflow_dispatch' && inputs.study && !cancelled()
+    needs: model-study
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: study-*
+          merge-multiple: true
+          path: reports/study/
+      - name: Save results to a new branch
+        run: |
+          branch="study-results/${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -f reports/study/*.json
+          git commit -m "Model study results (run ${{ github.run_id }})"
+          git push origin "$branch"
+          echo "Saved to branch \`$branch\`" >> "$GITHUB_STEP_SUMMARY"
