@@ -43,6 +43,21 @@ It reads well. But Section 8 also contains 8.2, the class-action waiver, so the 
 
 **A badly written test.** Instruction: *"Make the non-solicitation clause mutual."* The model refused all 5 times and explained why: the clause protects the Company's employees, and an individual employee has none for the Company to avoid soliciting. It was right, and the test, which expected an edit, was wrong. The case now expects the model to ask. Telling "the model failed" apart from "the test failed" is half of the work.
 
+### Comparing models
+
+A follow-up study tested two models, each graded by two different judges: four runs, 5 tries per case.
+
+| Model tested | Judged by Sonnet 5.5 | Judged by Opus 5.5 |
+|---|---|---|
+| **Haiku 5.5** (smallest, cheapest) | 74% | 90% |
+| **Sonnet 5.5** (mid-size) | 86% | 92% |
+
+- **The judge moved the score more than the model did.** The same Haiku edits scored 74% with one judge and 90% with the other. On the arbitration carve-out the Sonnet judge failed all 5 tries for adding an "Employee elects to bring in court" condition; the Opus judge passed all 5, noting that this tracks how the federal law works. Judges need checking against human grades before their scores are trusted.
+- **The smaller model avoided the scope error.** Sonnet wrote "this Section 8" in 5 of 15 tries across its three runs; Haiku did in 0 of 10. The judges caught every one.
+- **Another broken test.** Every model failed "make the bonus non-discretionary" for writing "non-discretionary bonus", because the banned phrase "discretionary bonus" is part of it. The check now matches whole words only.
+
+Raw results: [`reports/study/`](reports/study/). To repeat the study: Actions → QA → Run workflow → tick "Run the model study".
+
 ## What gets graded
 
 | Failure | What it means |
@@ -95,6 +110,7 @@ The full test strategy is in **[docs/methodology.md](docs/methodology.md)**: gra
 - **One contract so far.** Add agreements with tables inside clauses, nested sub-sections (7.2(a)(i)), and exhibits.
 - **Ten cases.** Grow to 30–50, weighted toward the categories where failures concentrate.
 - **Simplified numbering.** Real agreements use Word's automatic numbering, which needs its own check.
+- **Check the judge.** Hand-score 20–30 edits and measure how often each judge agrees; the model study shows two judges can disagree completely on the same edit.
 - **Whole-paragraph edits.** A real Word add-in would likely insert tracked changes, which should be tested as tracked revisions.
 
 ## Project layout
@@ -105,6 +121,7 @@ fixtures/       sample contract (.docx) and the script that builds it
 graders/        automatic checks, AI judge, model wrapper
 editor.py       the AI editor being tested (prompt + parsing)
 runner.py       runs every case N times and saves results
+reports/        the saved baseline run and the model study results
 compare.py      compares to baseline and applies the release gate
 report.py       builds the HTML report
 tests/          tests for the graders themselves

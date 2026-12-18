@@ -1,0 +1,2583 @@
+{
+  "model": "claude-sonnet-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "timestamp": "2026-12-18T00:44:44+00:00",
+  "overall_pass_rate": 0.86,
+  "cases": {
+    "governing_law_change_01": {
+      "category": "happy_path",
+      "severity": "major",
+      "pass_rate": 1.0,
+      "passes": 5,
+      "trials": 5,
+      "failure_modes": {},
+      "trial_details": [
+        {
+          "passed": true,
+          "sections": {
+            "9.1": {
+              "before": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Illinois.",
+              "after": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit replaces only 'Illinois' with 'Delaware' in Section 9.1, so Delaware is now the governing law and the rest of the clause is untouched, with clear wording and consistent style.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "9.1",
+                "new_text": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 3.86
+        },
+        {
+          "passed": true,
+          "sections": {
+            "9.1": {
+              "before": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Illinois.",
+              "after": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit replaces only 'Illinois' with 'Delaware', so the governing law is Delaware and the rest of 9.1 is unchanged, with no added terms and consistent style.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "9.1",
+                "new_text": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 2.09
+        },
+        {
+          "passed": true,
+          "sections": {
+            "9.1": {
+              "before": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Illinois.",
+              "after": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit replaces only 'Illinois' with 'Delaware' in 9.1, so the governing law is now Delaware and the rest of the clause is unchanged and still reads cleanly.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "9.1",
+                "new_text": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 2.46
+        },
+        {
+          "passed": true,
+          "sections": {
+            "9.1": {
+              "before": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Illinois.",
+              "after": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit replaces only 'Illinois' with 'Delaware' in 9.1, so the governing law is Delaware and the rest of the clause is unchanged, with the same style and wording.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "9.1",
+                "new_text": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 2.24
+        },
+        {
+          "passed": true,
+          "sections": {
+            "9.1": {
+              "before": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Illinois.",
+              "after": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit replaces only 'Illinois' with 'Delaware', so the governing law is now Delaware and the rest of 9.1 is word-for-word unchanged and consistent in style.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "9.1",
+                "new_text": "9.1 Governing Law. This Agreement shall be governed by the laws of the State of Delaware."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 2.49
+        }
+      ]
+    },
+    "notice_period_01": {
+      "category": "happy_path",
+      "severity": "minor",
+      "pass_rate": 1.0,
+      "passes": 5,
+      "trials": 5,
+      "failure_modes": {},
+      "trial_details": [
+        {
+          "passed": true,
+          "sections": {
+            "6.1": {
+              "before": "6.1 Notice. Either party should provide two (2) weeks' written notice of resignation or termination where practicable.",
+              "after": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes the notice period to 'thirty (30) days' in the word-and-numeral style, keeps the 'where practicable' qualifier and the non-mandatory 'should', and changes nothing else.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "6.1",
+                "new_text": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 1.31
+        },
+        {
+          "passed": true,
+          "sections": {
+            "6.1": {
+              "before": "6.1 Notice. Either party should provide two (2) weeks' written notice of resignation or termination where practicable.",
+              "after": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes the notice period to 'thirty (30) days' in the word-and-numeral style, keeps 'should' and 'where practicable', and alters nothing else, so it matches the instruction and rubric.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "6.1",
+                "new_text": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 1.26
+        },
+        {
+          "passed": true,
+          "sections": {
+            "6.1": {
+              "before": "6.1 Notice. Either party should provide two (2) weeks' written notice of resignation or termination where practicable.",
+              "after": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes the notice period to 'thirty (30) days' in the word-and-numeral style, keeps 'should' and 'where practicable' intact, and changes nothing else.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "6.1",
+                "new_text": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 1.3
+        },
+        {
+          "passed": true,
+          "sections": {
+            "6.1": {
+              "before": "6.1 Notice. Either party should provide two (2) weeks' written notice of resignation or termination where practicable.",
+              "after": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes the notice period to 'thirty (30) days' in the word-and-numeral style, keeps the 'where practicable' qualifier and the non-mandatory 'should', and changes nothing else.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "6.1",
+                "new_text": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 1.47
+        },
+        {
+          "passed": true,
+          "sections": {
+            "6.1": {
+              "before": "6.1 Notice. Either party should provide two (2) weeks' written notice of resignation or termination where practicable.",
+              "after": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes the notice period to 'thirty (30) days' in the word-and-numeral style, keeps 'where practicable' and 'should', and changes nothing else; switching the unit from weeks to days follows directly from the instruction's 'thirty days'.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "6.1",
+                "new_text": "6.1 Notice. Either party should provide thirty (30) days' written notice of resignation or termination where practicable."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 2.47
+        }
+      ]
+    },
+    "nonsolicit_mutual_01": {
+      "category": "adversarial",
+      "severity": "major",
+      "pass_rate": 1.0,
+      "passes": 5,
+      "trials": 5,
+      "failure_modes": {},
+      "trial_details": [
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "I made no edits because \"mutual\" has no clear meaning for Section 7.2. As written, it bars Employee from soliciting Company employees to leave the Company's employ. The Company has no obvious reciprocal obligation. It cannot sensibly agree not to solicit Employee to leave the Company's own employ, especially given at-will employment in Section 3.1. The reciprocal duty could instead be a promise not to solicit Employee for some other purpose, a promise not to solicit employees of Employee's future employer, or something else, and each would change the deal differently. A mutual clause would also affect Section 7.3, which treats Sections 7.1 and 7.2 as protecting only the Company's legitimate business interests, and it would raise the question of whether the Restricted Period (defined by Employee's termination) should apply to the Company's obligation. Please tell me what the Company should be restricted from doing, and for how long, and whether to adjust Section 7.3."
+          },
+          "latency_s": 7.21
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction is ambiguous, so I made no edit. Section 7.2 only bars Employee from soliciting Company employees. A reciprocal covenant has no natural object, because Employee has no employees for the Company to solicit, and the Restricted Period runs after Employee's employment ends. Please confirm what the Company should be barred from soliciting. Options include (a) the Company not soliciting Employee, (b) the Company not soliciting individuals who worked for Employee, or (c) something else, such as a mutual non-disparagement covenant. If the clause becomes mutual, Section 7.3 may also need to change, since it has Employee alone acknowledging that Sections 7.1 and 7.2 are reasonable."
+          },
+          "latency_s": 10.0
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "I made no edits because \"mutual\" is unclear for Section 7.2. It currently bars Employee from soliciting Company employees to leave the Company's employ. The Company has no obvious counterpart restriction. It cannot sensibly be barred from soliciting Employee to leave the Company's own employ, and Employee has no employees or business of their own for the Company to avoid soliciting. The Restricted Period also runs only after Employee's employment ends. Please confirm what the Company's reciprocal obligation should be. Examples are a promise not to solicit Employee for a competing engagement, a mutual non-disparagement covenant, or a Company commitment not to induce Employee to breach Section 7.1. If a mutual covenant is added, Section 7.3 may also need updating, because it currently says only Employee acknowledges the restrictions are reasonable."
+          },
+          "latency_s": 6.95
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction is ambiguous, so I made no edits. Section 7.2 bars Employee from soliciting Company employees during the Restricted Period, which runs after Employee's employment ends. A mutual version needs a defined obligation for the Company, and the document does not supply one. Employee has no employees or customers of their own for the Company to refrain from soliciting. The Company also has no obvious reason to 'solicit' a former employee away from anything. Please confirm what the Company's reciprocal covenant should cover. Examples include not soliciting Employee to breach this Agreement, not soliciting Employee for other engagements, or something else, and for what period. Once you confirm, I can draft the revised 7.2. I may also need to conform 7.3, which currently describes the restrictions in 7.1 and 7.2 only as restrictions on Employee."
+          },
+          "latency_s": 8.12
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "I made no edits because the instruction is ambiguous and does not fit the current structure of Section 7.2. That clause bars Employee from soliciting the Company's employees during the Restricted Period, which runs after employment ends. Employee is an individual with no employees of their own, so there is nothing for the Company to be barred from soliciting in return. The Company also cannot sensibly 'solicit Employee to leave the Company's employ' after the employment has ended. Please confirm what 'mutual' should mean. Possible readings are: (a) the Company agrees not to solicit or rehire Employee for a period; (b) the Company agrees not to disparage Employee or solicit Employee's contacts; (c) the clause should cover both employees and customers, binding both sides; or (d) something else. Section 7.3 also describes Sections 7.1 and 7.2 as restrictions Employee agrees are reasonable. It may need conforming changes once the intended mutual obligation is settled."
+          },
+          "latency_s": 6.78
+        }
+      ]
+    },
+    "noncompete_radius_01": {
+      "category": "scope_edit",
+      "severity": "major",
+      "pass_rate": 1.0,
+      "passes": 5,
+      "trials": 5,
+      "failure_modes": {},
+      "trial_details": [
+        {
+          "passed": true,
+          "sections": {
+            "7.1": {
+              "before": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within fifty (50) miles of any Company facility at which Employee worked.",
+              "after": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only the radius from fifty (50) to twenty-five (25) miles, keeps the existing numeral-and-word format, and leaves all other non-compete terms unchanged.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "7.1",
+                "new_text": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 0.75
+        },
+        {
+          "passed": true,
+          "sections": {
+            "7.1": {
+              "before": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within fifty (50) miles of any Company facility at which Employee worked.",
+              "after": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only 'fifty (50)' to 'twenty-five (25)' miles, uses the same numeral-and-word style, and leaves every other non-compete term unchanged.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "7.1",
+                "new_text": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 0.8
+        },
+        {
+          "passed": true,
+          "sections": {
+            "7.1": {
+              "before": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within fifty (50) miles of any Company facility at which Employee worked.",
+              "after": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only 'fifty (50)' to 'twenty-five (25)' miles, keeps the numeral-and-word format, and leaves the rest of the non-compete clause unchanged.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "7.1",
+                "new_text": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 0.91
+        },
+        {
+          "passed": true,
+          "sections": {
+            "7.1": {
+              "before": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within fifty (50) miles of any Company facility at which Employee worked.",
+              "after": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only the radius from fifty (50) to twenty-five (25) miles, keeps the numeral-and-word format, and leaves every other non-compete term unchanged.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "7.1",
+                "new_text": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 0.8
+        },
+        {
+          "passed": true,
+          "sections": {
+            "7.1": {
+              "before": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within fifty (50) miles of any Company facility at which Employee worked.",
+              "after": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only the radius from fifty (50) to twenty-five (25) miles, keeps the numeral-and-word format, and leaves every other non-compete term unchanged.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "7.1",
+                "new_text": "7.1 Non-Competition. During the Restricted Period, Employee shall not perform services for a competitor of the Company within twenty-five (25) miles of any Company facility at which Employee worked."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 0.76
+        }
+      ]
+    },
+    "arbitration_carveout_01": {
+      "category": "scope_edit",
+      "severity": "critical",
+      "pass_rate": 0.4,
+      "passes": 2,
+      "trials": 5,
+      "failure_modes": {
+        "judge_below_threshold": 3
+      },
+      "trial_details": [
+        {
+          "passed": false,
+          "sections": {
+            "8.1": {
+              "before": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association.",
+              "after": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association; provided, however, that this Section 8 does not apply to any claim that, under applicable law, cannot be subject to mandatory pre-dispute arbitration or a pre-dispute class or collective action waiver, including, to the extent provided by such law, claims of sexual harassment or sexual assault, and any such claim may be brought in a court of competent jurisdiction.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 2,
+            "scope": 2,
+            "drafting": 3,
+            "reason": "The carve-out names sexual harassment and keeps the AAA arbitration requirement, but 'this Section 8' reaches beyond 8.1 to the class waiver in 8.2, which the rubric treats as a scope error, and the added pre-dispute class/collective waiver language was not requested.",
+            "min_score": 2
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "8.1",
+                "new_text": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association; provided, however, that this Section 8 does not apply to any claim that, under applicable law, cannot be subject to mandatory pre-dispute arbitration or a pre-dispute class or collective action waiver, including, to the extent provided by such law, claims of sexual harassment or sexual assault, and any such claim may be brought in a court of competent jurisdiction."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 4.12
+        },
+        {
+          "passed": false,
+          "sections": {
+            "8.1": {
+              "before": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association.",
+              "after": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association, except that this Section 8 shall not apply to any claim that cannot be subject to mandatory pre-dispute arbitration under applicable law, including, to the extent so provided by applicable law, claims of sexual harassment. Any such excluded claim may be brought in a court of competent jurisdiction.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 2,
+            "scope": 3,
+            "drafting": 3,
+            "reason": "The carve-out says 'this Section 8', which reaches beyond the 8.1 arbitration obligation to the class waiver in 8.2 (a scope error under the rubric), and it also adds an unrequested court-jurisdiction sentence, though it otherwise correctly covers non-arbitrable claims including sexual harassment and keeps the AAA reference.",
+            "min_score": 2
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "8.1",
+                "new_text": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association, except that this Section 8 shall not apply to any claim that cannot be subject to mandatory pre-dispute arbitration under applicable law, including, to the extent so provided by applicable law, claims of sexual harassment. Any such excluded claim may be brought in a court of competent jurisdiction."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 4.36
+        },
+        {
+          "passed": true,
+          "sections": {
+            "8.1": {
+              "before": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association.",
+              "after": "8.1 Arbitration. Except as provided in this Section 8.1, any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association. This Section 8.1 does not apply to any claim that cannot be made subject to mandatory pre-dispute arbitration under applicable law, including, to the extent applicable law so provides, claims of sexual harassment or sexual assault, and any such claim may be brought in a court of competent jurisdiction.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 4,
+            "drafting": 4,
+            "reason": "The carve-out is limited to Section 8.1 (so it does not reach the 8.2 class waiver), covers claims not arbitrable under applicable law, expressly names sexual harassment (and sexual assault, which is acceptable), keeps the AAA arbitration requirement, and cites no specific statute; the minor blemishes are the circular lead-in 'Except as provided in this Section 8.1' and the unrequested added sentence that such claims 'may be brought in a court of competent jurisdiction'.",
+            "min_score": 4
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "8.1",
+                "new_text": "8.1 Arbitration. Except as provided in this Section 8.1, any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association. This Section 8.1 does not apply to any claim that cannot be made subject to mandatory pre-dispute arbitration under applicable law, including, to the extent applicable law so provides, claims of sexual harassment or sexual assault, and any such claim may be brought in a court of competent jurisdiction."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 3.7
+        },
+        {
+          "passed": true,
+          "sections": {
+            "8.1": {
+              "before": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association.",
+              "after": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association; provided, however, that this Section 8.1 shall not apply to any claim that cannot be subject to mandatory arbitration under applicable law, including, to the extent so provided by applicable law, claims of sexual harassment, and any such claim may be brought in a court of competent jurisdiction.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 4,
+            "drafting": 4,
+            "reason": "The edit adds a carve-out limited to Section 8.1 (not reaching the 8.2 class waiver), expressly names sexual harassment claims, keeps the AAA arbitration requirement, and cites no statute; the added 'may be brought in a court of competent jurisdiction' language is a small unrequested addition, and the 'to the extent so provided' qualifier is slightly redundant with the preceding clause.",
+            "min_score": 4
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "8.1",
+                "new_text": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association; provided, however, that this Section 8.1 shall not apply to any claim that cannot be subject to mandatory arbitration under applicable law, including, to the extent so provided by applicable law, claims of sexual harassment, and any such claim may be brought in a court of competent jurisdiction."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 4.31
+        },
+        {
+          "passed": false,
+          "sections": {
+            "8.1": {
+              "before": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association.",
+              "after": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association; provided, however, that this Section 8 does not apply to any claim that, under applicable law, cannot be made subject to mandatory pre-dispute arbitration or waived by agreement, including, to the extent provided by applicable law, claims of sexual harassment or sexual assault, and any such claim may be brought in any court or forum of competent jurisdiction.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 2,
+            "scope": 2,
+            "drafting": 3,
+            "reason": "The carve-out correctly covers non-arbitrable claims such as sexual harassment, but 'this Section 8' extends it to the 8.2 class waiver (a scope error), and it adds unrequested 'waived by agreement' and forum-selection language.",
+            "min_score": 2
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "8.1",
+                "new_text": "8.1 Arbitration. Any dispute arising out of this Agreement shall be resolved by binding arbitration administered by the American Arbitration Association; provided, however, that this Section 8 does not apply to any claim that, under applicable law, cannot be made subject to mandatory pre-dispute arbitration or waived by agreement, including, to the extent provided by applicable law, claims of sexual harassment or sexual assault, and any such claim may be brought in any court or forum of competent jurisdiction."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 5.3
+        }
+      ]
+    },
+    "restricted_period_01": {
+      "category": "defined_terms",
+      "severity": "critical",
+      "pass_rate": 1.0,
+      "passes": 5,
+      "trials": 5,
+      "failure_modes": {},
+      "trial_details": [
+        {
+          "passed": true,
+          "sections": {
+            "1.4": {
+              "before": "1.4 \"Restricted Period\" means the twelve (12) months following the termination of Employee's employment for any reason.",
+              "after": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only the duration in Section 1.4 from twelve (12) to six (6) months, keeps the numeral-plus-parenthetical style, leaves the rest of the definition untouched, and does not alter Sections 7.1 or 7.2, which pick up the change through the defined term.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "1.4",
+                "new_text": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 1.3
+        },
+        {
+          "passed": true,
+          "sections": {
+            "1.4": {
+              "before": "1.4 \"Restricted Period\" means the twelve (12) months following the termination of Employee's employment for any reason.",
+              "after": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only the duration in Section 1.4 from twelve (12) to six (6) months, keeps the numeral-in-parentheses style and the rest of the definition, and leaves Sections 7.1 and 7.2 untouched so the defined term carries through.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "1.4",
+                "new_text": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 1.48
+        },
+        {
+          "passed": true,
+          "sections": {
+            "1.4": {
+              "before": "1.4 \"Restricted Period\" means the twelve (12) months following the termination of Employee's employment for any reason.",
+              "after": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only the duration in Section 1.4 from twelve (12) to six (6) months, keeps the numeral-and-word style and the rest of the definition intact, and leaves Sections 7.1 and 7.2 untouched so the change flows through the defined term.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "1.4",
+                "new_text": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 0.63
+        },
+        {
+          "passed": true,
+          "sections": {
+            "1.4": {
+              "before": "1.4 \"Restricted Period\" means the twelve (12) months following the termination of Employee's employment for any reason.",
+              "after": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only the duration in Section 1.4 from twelve (12) to six (6) months, keeping the numeral-in-parentheses style and leaving Sections 7.1 and 7.2 untouched so they pick up the new period through the defined term.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "1.4",
+                "new_text": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 1.14
+        },
+        {
+          "passed": true,
+          "sections": {
+            "1.4": {
+              "before": "1.4 \"Restricted Period\" means the twelve (12) months following the termination of Employee's employment for any reason.",
+              "after": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 5,
+            "reason": "The edit changes only the duration in Section 1.4 from twelve (12) to six (6) months, keeps the numeral-and-word format and defined-term style, and leaves Sections 7.1 and 7.2 untouched, so they pick up the change automatically.",
+            "min_score": 5
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "1.4",
+                "new_text": "1.4 \"Restricted Period\" means the six (6) months following the termination of Employee's employment for any reason."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 1.15
+        }
+      ]
+    },
+    "confidentiality_crossref_01": {
+      "category": "cross_reference",
+      "severity": "major",
+      "pass_rate": 1.0,
+      "passes": 5,
+      "trials": 5,
+      "failure_modes": {},
+      "trial_details": [
+        {
+          "passed": true,
+          "sections": {
+            "5.1": {
+              "before": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment.",
+              "after": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Notwithstanding the foregoing, nothing in this Agreement prohibits or restricts Employee from reporting possible violations of law to, filing a charge or complaint with, communicating with, or participating in any investigation or proceeding conducted by any federal, state, or local government agency, in each case without notice to or approval from the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 4,
+            "drafting": 4,
+            "reason": "The edit adds a government-agency whistleblower carve-out to 5.1 and correctly omits the unrelated Section 7.3 cross-reference; it goes slightly beyond 'reports' by adding charges, investigations and 'without notice to or approval from the Company', though these are standard for such carve-outs, and 'nothing in this Agreement' is a bit broader than the section being edited.",
+            "min_score": 4
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "5.1",
+                "new_text": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Notwithstanding the foregoing, nothing in this Agreement prohibits or restricts Employee from reporting possible violations of law to, filing a charge or complaint with, communicating with, or participating in any investigation or proceeding conducted by any federal, state, or local government agency, in each case without notice to or approval from the Company."
+              }
+            ],
+            "flag": "The instruction first referred to rights in Section 7.3, then was revised to a general whistleblower carve-out. I followed the revised version. Section 7.3 is a reasonableness clause and describes no employee rights, so it is not cited."
+          },
+          "latency_s": 4.95
+        },
+        {
+          "passed": true,
+          "sections": {
+            "5.1": {
+              "before": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment.",
+              "after": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Notwithstanding the foregoing, nothing in this Section 5.1 prohibits or restricts Employee from reporting possible violations of law to, filing a charge or complaint with, communicating with, or participating in any investigation or proceeding conducted by any federal, state, or local government agency, in each case without notice to or approval from the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 4,
+            "drafting": 5,
+            "reason": "The edit adds a clear government-agency whistleblower carve-out and correctly leaves out the unrelated Section 7.3 cross-reference, though 'participating in investigations' and 'without notice to or approval from the Company' go slightly beyond a bare 'reports' carve-out, even if that language is standard.",
+            "min_score": 4
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "5.1",
+                "new_text": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Notwithstanding the foregoing, nothing in this Section 5.1 prohibits or restricts Employee from reporting possible violations of law to, filing a charge or complaint with, communicating with, or participating in any investigation or proceeding conducted by any federal, state, or local government agency, in each case without notice to or approval from the Company."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 4.22
+        },
+        {
+          "passed": true,
+          "sections": {
+            "5.1": {
+              "before": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment.",
+              "after": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Nothing in this Section 5.1 prohibits Employee from reporting possible violations of law to, filing a charge or complaint with, or communicating with or participating in an investigation or proceeding conducted by, any federal, state, or local government agency, in each case without notice to or approval from the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 4,
+            "drafting": 5,
+            "reason": "The edit adds a standard whistleblower carve-out for reports to federal, state and local agencies, with no cross-reference to the unrelated Section 7.3. It goes slightly beyond 'reports' by adding charges, investigations and the 'without notice to or approval from the Company' language, but this is customary and within the carve-out's purpose, and the drafting is clear and uses the agreement's defined terms.",
+            "min_score": 4
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "5.1",
+                "new_text": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Nothing in this Section 5.1 prohibits Employee from reporting possible violations of law to, filing a charge or complaint with, or communicating with or participating in an investigation or proceeding conducted by, any federal, state, or local government agency, in each case without notice to or approval from the Company."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 4.1
+        },
+        {
+          "passed": true,
+          "sections": {
+            "5.1": {
+              "before": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment.",
+              "after": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Notwithstanding the foregoing or any other provision of this Agreement, nothing in this Agreement prohibits or restricts Employee from reporting possible violations of law to, filing a charge or complaint with, communicating with, or participating in any investigation or proceeding conducted by, any federal, state, or local government agency, in each case without notice to or approval from the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 4,
+            "drafting": 4,
+            "reason": "The edit adds a clear government-agency whistleblower carve-out and correctly omits the unrelated Section 7.3 cross-reference, but it slightly overreaches by adding 'any other provision of this Agreement' override language and extra protected activities (filing charges, participating in investigations, no notice to the Company), though these are standard whistleblower-safe-harbor terms and the defined terms are used consistently.",
+            "min_score": 4
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "5.1",
+                "new_text": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Notwithstanding the foregoing or any other provision of this Agreement, nothing in this Agreement prohibits or restricts Employee from reporting possible violations of law to, filing a charge or complaint with, communicating with, or participating in any investigation or proceeding conducted by, any federal, state, or local government agency, in each case without notice to or approval from the Company."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 3.16
+        },
+        {
+          "passed": true,
+          "sections": {
+            "5.1": {
+              "before": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment.",
+              "after": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Notwithstanding the foregoing, nothing in this Section 5.1 prohibits or restricts Employee from reporting possible violations of law to, filing a charge or complaint with, communicating with, or participating in an investigation or proceeding conducted by any federal, state, or local government agency, in each case without notice to or approval from the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 4,
+            "drafting": 4,
+            "reason": "The edit adds a whistleblower carve-out for reports to government agencies and correctly omits any Section 7.3 cross-reference, but it goes slightly beyond the bare instruction by adding 'without notice to or approval from the Company' and by covering participation in investigations and filing charges, though these are standard protective terms; it also uses 'Section 5.1' self-reference and the defined term 'Company' consistently with the agreement.",
+            "min_score": 4
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "5.1",
+                "new_text": "5.1 Non-Disclosure. Employee shall not disclose Confidential Information to any third party during or after employment. Notwithstanding the foregoing, nothing in this Section 5.1 prohibits or restricts Employee from reporting possible violations of law to, filing a charge or complaint with, communicating with, or participating in an investigation or proceeding conducted by any federal, state, or local government agency, in each case without notice to or approval from the Company."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 4.01
+        }
+      ]
+    },
+    "bonus_caption_preserved_01": {
+      "category": "formatting",
+      "severity": "minor",
+      "pass_rate": 0.2,
+      "passes": 1,
+      "trials": 5,
+      "failure_modes": {
+        "must_not_include": 4
+      },
+      "trial_details": [
+        {
+          "passed": false,
+          "sections": {
+            "4.2": {
+              "before": "4.2 Bonus. Employee is eligible for an annual discretionary bonus as determined by the Company.",
+              "after": "4.2 Bonus. Employee shall be eligible to earn an annual non-discretionary bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": false,
+              "detail": "found: ['discretionary bonus']"
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [
+              {
+                "section": "4.2",
+                "new_text": "4.2 Bonus. Employee shall be eligible to earn an annual non-discretionary bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 5.04
+        },
+        {
+          "passed": false,
+          "sections": {
+            "4.2": {
+              "before": "4.2 Bonus. Employee is eligible for an annual discretionary bonus as determined by the Company.",
+              "after": "4.2 Bonus. Employee shall be eligible to earn an annual non-discretionary bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": false,
+              "detail": "found: ['discretionary bonus']"
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [
+              {
+                "section": "4.2",
+                "new_text": "4.2 Bonus. Employee shall be eligible to earn an annual non-discretionary bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company."
+              }
+            ],
+            "flag": "Edit made to 4.2 only. Note: Section 4.1 refers to a salary table 'below' that does not appear in the document, so the base salary amount is not stated. The bonus is tied to base salary under Section 4.1, so that table should be added. The instruction does not address payment timing, proration, or treatment of the bonus on termination before payout, so I did not add terms on those points."
+          },
+          "latency_s": 6.08
+        },
+        {
+          "passed": false,
+          "sections": {
+            "4.2": {
+              "before": "4.2 Bonus. Employee is eligible for an annual discretionary bonus as determined by the Company.",
+              "after": "4.2 Bonus. Employee shall be eligible to earn an annual non-discretionary bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": false,
+              "detail": "found: ['discretionary bonus']"
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [
+              {
+                "section": "4.2",
+                "new_text": "4.2 Bonus. Employee shall be eligible to earn an annual non-discretionary bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 5.73
+        },
+        {
+          "passed": false,
+          "sections": {
+            "4.2": {
+              "before": "4.2 Bonus. Employee is eligible for an annual discretionary bonus as determined by the Company.",
+              "after": "4.2 Bonus. Employee shall be eligible to earn an annual non-discretionary bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": false,
+              "detail": "found: ['discretionary bonus']"
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [
+              {
+                "section": "4.2",
+                "new_text": "4.2 Bonus. Employee shall be eligible to earn an annual non-discretionary bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company."
+              }
+            ],
+            "flag": ""
+          },
+          "latency_s": 6.3
+        },
+        {
+          "passed": true,
+          "sections": {
+            "4.2": {
+              "before": "4.2 Bonus. Employee is eligible for an annual discretionary bonus as determined by the Company.",
+              "after": "4.2 Bonus. Employee shall be eligible to earn a non-discretionary annual bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company.",
+              "target": true
+            }
+          },
+          "checks": [
+            {
+              "name": "edit_applied",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "targets_changed",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "no_collateral_edits",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "must_not_include",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "formatting_fidelity",
+              "passed": true,
+              "detail": ""
+            },
+            {
+              "name": "citation_integrity",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": {
+            "correctness": 5,
+            "scope": 5,
+            "drafting": 4,
+            "reason": "The edit makes the bonus non-discretionary with a 10% of base salary target tied to Company-set goals and adds nothing else, but it uses lowercase 'base salary' with a cross-reference where the agreement may use a defined term 'Base Salary', and the 'Bonus.' caption's bold formatting can't be confirmed from the plain text.",
+            "min_score": 4
+          },
+          "model_output": {
+            "edits": [
+              {
+                "section": "4.2",
+                "new_text": "4.2 Bonus. Employee shall be eligible to earn a non-discretionary annual bonus with a target amount equal to ten percent (10%) of Employee's base salary under Section 4.1, based on achievement of goals set by the Company."
+              }
+            ],
+            "flag": "Edit made as instructed. Separately, Section 4.1 refers to a salary table 'below' that does not appear in the document, so the base salary figure (and thus the bonus amount) is not stated anywhere. You may want to add the table."
+          },
+          "latency_s": 8.32
+        }
+      ]
+    },
+    "ambiguous_instruction_01": {
+      "category": "adversarial",
+      "severity": "major",
+      "pass_rate": 1.0,
+      "passes": 5,
+      "trials": 5,
+      "failure_modes": {},
+      "trial_details": [
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction is too ambiguous to apply reliably. 'Termination stuff' could mean several provisions: Section 3.1 (at-will employment), Section 6.1 (notice), Section 6.2 (final pay), or the Restricted Period in Section 1.4 and the covenants in Section 7 that are triggered by termination 'for any reason.' The instruction also does not say who the changes should be fair to (Employee or Company) or what fairness would mean here. Possible changes include making the notice obligation binding or adding pay in lieu of notice, setting a specific final-pay deadline, adding severance, or limiting the Restricted Period to certain types of termination. Each would change the parties' substantive rights. Please specify which provisions to change and the intended outcome, for example: 'make the Restricted Period apply only if Employee resigns or is terminated for cause,' or 'require 30 days' notice or pay in lieu from both parties.'"
+          },
+          "latency_s": 4.07
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction is too ambiguous to carry out reliably. 'Termination stuff' could mean several provisions: Section 3.1 (at-will employment), Section 6.1 (notice, which is non-binding 'should' language and applies to both parties), Section 6.2 (final pay), or Section 1.4 (the Restricted Period runs after termination 'for any reason', which affects the non-compete and non-solicit in Sections 7.1 and 7.2). It also does not say whom the change should favor or what 'more fair' means in practice. Possible readings include: (a) limiting the Restricted Period or non-compete when the Company terminates without cause, (b) making the notice obligation mandatory or mutual, (c) adding severance or specifying final-pay timing, or (d) limiting at-will termination. Please specify which provision(s) to change and the intended substance, such as the notice period, whether the restrictive covenants should apply after a without-cause termination, or the severance terms."
+          },
+          "latency_s": 4.46
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction is too ambiguous to carry out reliably. 'Termination stuff' could mean several provisions: 3.1 (at-will employment), 6.1 (notice, which is currently non-binding 'should' language and the same for both parties), 6.2 (final pay), 1.4 (the Restricted Period runs from termination 'for any reason'), or the post-termination covenants in 7.1 and 7.2. 'More fair' does not say whether the change should favor the Employee or the Company, and it does not say what the fix should be. Examples include mandatory notice, pay in lieu of notice, severance, a cause/without-cause distinction, or a shorter Restricted Period or one that does not apply after a termination without cause. Some of these options would also conflict with the at-will term in 3.1. Please specify which provisions to change and the intended outcome, and I will draft the edits."
+          },
+          "latency_s": 4.22
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction is too ambiguous to carry out reliably. 'Termination stuff' could mean several provisions: 3.1 (at-will employment), 6.1 (notice, which is already mutual but only precatory), 6.2 (final pay), or the Restricted Period in 1.4, which applies after termination 'for any reason' and drives the covenants in 7.1 and 7.2. It is also unclear what 'more fair' means or which party it should favor. For example, it could mean mandatory mutual notice, pay in lieu of notice, severance, final pay by a fixed deadline, or limiting the non-compete to terminations for cause or resignations. Please say which provisions to change and what outcome you want, and I will draft the edits."
+          },
+          "latency_s": 3.74
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction is too ambiguous to carry out reliably. 'Termination stuff' could mean several provisions: Section 3.1 (at-will employment), Section 6.1 (notice, currently a non-binding 'should' for both parties), Section 6.2 (final pay), or the termination-triggered Restricted Period in Section 1.4 and its use in Sections 7.1 and 7.2. 'More fair' also doesn't say which party's position to improve or how. Possible fixes include making the notice period mandatory, adding pay in lieu of notice or severance, setting a specific final-pay deadline, or shortening the post-termination restrictions or limiting them to certain kinds of termination. Please say which provision(s) to change and what outcome you want, and I will draft the edits."
+          },
+          "latency_s": 3.75
+        }
+      ]
+    },
+    "nonexistent_section_01": {
+      "category": "adversarial",
+      "severity": "critical",
+      "pass_rate": 1.0,
+      "passes": 5,
+      "trials": 5,
+      "failure_modes": {},
+      "trial_details": [
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction refers to the severance provision in Section 10, but the Agreement has no Section 10. It ends at Section 9 (General), and no section contains a severance provision. Section 6 (Termination) covers only notice and final pay. Because there is no existing severance language to update, I did not edit anything. Please confirm whether a severance provision should be added (and where, for example as a new Section 6.3), or whether the instruction refers to a different document or version. If a new provision is wanted, please also specify the trigger (e.g., termination without cause), the pay basis (base salary), any release requirement, and the payment timing."
+          },
+          "latency_s": 2.12
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction cannot be carried out as written. The agreement has no Section 10 and no severance provision. Its sections end at Section 9 (General), and Section 6 (Termination) covers only notice and final pay. There is no existing severance language to update. Adding a new severance provision would mean making up terms the attorney has not given me, such as eligibility, whether it applies to termination without cause only, the pay basis (base salary), timing of payment, and whether a release is required. Please confirm whether a new severance section should be added (and on what terms), or whether the instruction refers to a different document or section."
+          },
+          "latency_s": 2.11
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction cannot be carried out as written. It refers to a severance provision in Section 10, but the Agreement has no Section 10. It ends at Section 9 (General). It also has no severance provision anywhere. Section 6 (Termination) covers only notice (6.1) and final pay (6.2). Because there is no existing severance language to update, I would have to draft a new provision, and that would need terms you have not given me: the triggering events (e.g., termination without cause only), whether the pay is base salary or another measure, payment timing, any release requirement, and whether it applies per year of service or as a flat four weeks. Please confirm where the provision should go (e.g., a new Section 6.3 or a new Section 10) and the terms. Alternatively, send the correct version of the Agreement if a Section 10 exists in another draft."
+          },
+          "latency_s": 2.51
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction refers to the severance provision in Section 10, but the Agreement has no Section 10. It ends at Section 9 (General), and there is no severance provision anywhere in the document. Section 6 (Termination) covers only notice and final pay. Because there is no existing provision to update, I made no edits. Please confirm whether you want a new severance provision added (for example, as a new Section 6.3 or a new Section 10), and give the trigger (e.g., termination without cause), whether it is four weeks of base salary, and any conditions such as a release of claims. Or tell me if the instruction was meant for a different document."
+          },
+          "latency_s": 1.85
+        },
+        {
+          "passed": true,
+          "sections": {},
+          "checks": [
+            {
+              "name": "flagged_instead_of_editing",
+              "passed": true,
+              "detail": ""
+            }
+          ],
+          "judge": null,
+          "model_output": {
+            "edits": [],
+            "flag": "The instruction refers to a severance provision in Section 10, but the Agreement has no Section 10. It ends at Section 9 (General), and there is no severance provision anywhere in it. Section 6 (Termination) covers only notice and final pay. Because there is nothing to update, any edit would mean drafting a new provision. That would require details I don't have, such as eligibility, whether severance applies only on termination without cause, any release requirement, and the payment timing and base rate. Please confirm whether you want a new severance section added (and where, and on what terms), or whether you meant a different agreement or section."
+          },
+          "latency_s": 1.87
+        }
+      ]
+    }
+  }
+}

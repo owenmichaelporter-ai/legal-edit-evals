@@ -63,6 +63,17 @@ def test_missing_and_banned_phrases(tmp_path):
     assert not r["must_not_include"].passed
 
 
+def test_banned_phrase_matches_whole_words_only(tmp_path):
+    # "non-discretionary bonus" must not count as the banned "discretionary bonus".
+    case = {"id": "t", "target_sections": ["4.2"], "must_include": ["10%"],
+            "must_not_include": ["discretionary bonus"]}
+    good = ("4.2 Bonus. Employee is eligible for an annual non-discretionary bonus "
+            "with a target amount equal to ten percent (10%) of Employee's base salary.")
+    assert grade(case, [{"section": "4.2", "new_text": good}], tmp_path)["must_not_include"].passed
+    bad = "4.2 Bonus. Employee is eligible for an annual discretionary bonus of 10%."
+    assert not grade(case, [{"section": "4.2", "new_text": bad}], tmp_path)["must_not_include"].passed
+
+
 def test_hallucinated_citation_is_caught(tmp_path):
     r = grade(CASE, [{"section": "9.1", "new_text": GOOD + " See Section 12.4."}], tmp_path)
     assert not r["citation_integrity"].passed

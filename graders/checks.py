@@ -73,9 +73,18 @@ def check_must_include(phrases, targets, after) -> CheckResult:
     return CheckResult("must_include", not missing, f"missing: {missing}" if missing else "")
 
 
+def _contains_phrase(text: str, phrase: str) -> bool:
+    """True if phrase appears as whole words. A hyphen counts as part of a
+    word, so "discretionary bonus" is not found in "non-discretionary bonus"."""
+    return re.search(rf"(?<![\w-]){re.escape(phrase)}(?![\w-])", text, re.IGNORECASE) is not None
+
+
 def check_must_not_include(phrases, targets, after) -> CheckResult:
-    text = " ".join(after.sections().get(s, "") for s in targets).lower()
-    found = [p for p in phrases if p.lower() in text]
+    # Whole-word match: a plain substring test failed every model on
+    # "make the bonus non-discretionary" (Dec 2026 model study), because
+    # "non-discretionary bonus" contains "discretionary bonus".
+    text = " ".join(after.sections().get(s, "") for s in targets)
+    found = [p for p in phrases if _contains_phrase(text, p)]
     return CheckResult("must_not_include", not found, f"found: {found}" if found else "")
 
 
